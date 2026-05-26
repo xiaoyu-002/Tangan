@@ -1,0 +1,1480 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.gitignore
+eslint.config.js
+index.html
+package.json
+postcss.config.js
+src/App.tsx
+src/components/StateBlock.tsx
+src/features/dashboard/components/GlobalMap.tsx
+src/features/dashboard/components/HotProducts.tsx
+src/features/dashboard/components/MetricCard.tsx
+src/features/dashboard/components/TrendChart.tsx
+src/features/dashboard/hooks/useDashboardData.ts
+src/features/dashboard/index.tsx
+src/features/dashboard/service.ts
+src/features/dashboard/store.ts
+src/features/dashboard/types.ts
+src/features/products/hooks/useProductInsights.ts
+src/features/products/index.tsx
+src/features/products/service.ts
+src/features/products/store.ts
+src/features/products/types.ts
+src/features/sales/index.tsx
+src/features/sales/service.ts
+src/features/sales/store.ts
+src/features/sales/types.ts
+src/features/userPortrait/index.tsx
+src/features/userPortrait/service.ts
+src/features/userPortrait/store.ts
+src/features/userPortrait/types.ts
+src/main.tsx
+src/service/query.ts
+src/service/request.ts
+src/store/appStore.ts
+src/store/userStore.ts
+src/styles/index.css
+src/types/common.ts
+tailwind.config.js
+tsconfig.json
+tsconfig.node.json
+vite.config.ts
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path=".gitignore">
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# TypeScript
+*.tsbuildinfo
+
+# Vite / local env
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Generated config artifacts
+vite.config.js
+vite.config.d.ts
+</file>
+
+<file path="eslint.config.js">
+import js from "@eslint/js";
+import reactHooks from "eslint-plugin-react-hooks";
+import tseslint from "typescript-eslint";
+
+export default tseslint.config(
+  { ignores: ["dist", "node_modules"] },
+  js.configs.recommended,
+  ...tseslint.configs.recommended,
+  {
+    files: ["**/*.{ts,tsx}"],
+    plugins: {
+      "react-hooks": reactHooks,
+    },
+    rules: {
+      "@typescript-eslint/no-explicit-any": "error",
+      "@typescript-eslint/no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }],
+      "react-hooks/rules-of-hooks": "error",
+      "react-hooks/exhaustive-deps": "error",
+    },
+  },
+);
+</file>
+
+<file path="index.html">
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Global Commerce Insight</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+</file>
+
+<file path="package.json">
+{
+  "name": "global-ecommerce-insight",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "lint": "eslint . --max-warnings=0"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^5.6.1",
+    "@tanstack/react-query": "^5.62.8",
+    "ahooks": "^3.8.4",
+    "antd": "^5.22.5",
+    "axios": "^1.7.9",
+    "echarts": "^5.6.0",
+    "echarts-for-react": "^3.0.2",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^9.17.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "postcss": "^8.4.49",
+    "prettier": "^3.4.2",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.1",
+    "vite": "^6.0.5"
+  }
+}
+</file>
+
+<file path="postcss.config.js">
+export default {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+};
+</file>
+
+<file path="src/App.tsx">
+import Dashboard from "./features/dashboard";
+
+function App() {
+  return <Dashboard />;
+}
+
+export default App;
+</file>
+
+<file path="src/components/StateBlock.tsx">
+import { Button, Empty, Result, Spin } from "antd";
+
+interface StateBlockProps {
+  type: "loading" | "empty" | "error" | "exception";
+  title?: string;
+  onRetry?: () => void;
+}
+
+export function StateBlock({ type, title, onRetry }: StateBlockProps) {
+  if (type === "loading") {
+    return (
+      <div className="state-block">
+        <Spin size="large" />
+      </div>
+    );
+  }
+
+  if (type === "empty") {
+    return (
+      <div className="state-block">
+        <Empty description={title ?? "暂无匹配商品"} />
+      </div>
+    );
+  }
+
+  return (
+    <Result
+      status={type === "error" ? "warning" : "403"}
+      title={title ?? (type === "error" ? "数据同步失败" : "参数异常")}
+      extra={onRetry ? <Button onClick={onRetry}>重试</Button> : null}
+    />
+  );
+}
+</file>
+
+<file path="src/features/dashboard/components/GlobalMap.tsx">
+import type { GeoProductPoint } from "../types";
+
+interface GlobalMapProps {
+  points: GeoProductPoint[];
+}
+
+export function GlobalMap({ points }: GlobalMapProps) {
+  return (
+    <section className="panel map-panel">
+      <div className="panel-title">
+        <div>
+          <span>Global SKU Radar</span>
+          <h2>全球商品热力位置</h2>
+        </div>
+        <strong>实时采集</strong>
+      </div>
+      <div className="global-map" aria-label="全球商品位置示意图">
+        <div className="map-grid" />
+        <div className="continent continent--america" />
+        <div className="continent continent--europe" />
+        <div className="continent continent--asia" />
+        <div className="continent continent--africa" />
+        <div className="continent continent--oceania" />
+        <svg className="map-lines" viewBox="0 0 100 60" role="presentation">
+          <path d="M23 39 C38 20, 54 24, 69 56" />
+          <path d="M51 33 C57 37, 60 42, 60 48" />
+          <path d="M35 66 C46 58, 55 53, 60 48" />
+        </svg>
+        {points.map((point) => (
+          <button
+            className="map-point"
+            key={point.id}
+            style={{ left: `${point.x}%`, top: `${point.y}%`, "--heat": point.heat } as React.CSSProperties}
+            type="button"
+            title={`${point.country} · ${point.name} · +${point.growth}%`}
+          >
+            <span />
+            <em>{point.country}</em>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+</file>
+
+<file path="src/features/dashboard/components/HotProducts.tsx">
+import { Table, Tag } from "antd";
+import type { ColumnsType } from "antd/es/table";
+import type { HotProduct } from "../types";
+
+interface HotProductsProps {
+  data: HotProduct[];
+}
+
+const columns: ColumnsType<HotProduct> = [
+  { title: "商品", dataIndex: "name", key: "name" },
+  { title: "市场", dataIndex: "country", key: "country", width: 150 },
+  {
+    title: "渠道",
+    dataIndex: "channel",
+    key: "channel",
+    width: 110,
+    render: (value: HotProduct["channel"]) => <Tag color="cyan">{value.toUpperCase()}</Tag>,
+  },
+  { title: "机会分", dataIndex: "score", key: "score", width: 100 },
+  { title: "毛利", dataIndex: "margin", key: "margin", width: 90 },
+  {
+    title: "增长",
+    dataIndex: "growth",
+    key: "growth",
+    width: 90,
+    render: (value: number) => <span className="growth">+{value.toFixed(1)}%</span>,
+  },
+];
+
+export function HotProducts({ data }: HotProductsProps) {
+  return (
+    <section className="panel table-panel">
+      <div className="panel-title">
+        <div>
+          <span>Product Mining</span>
+          <h2>高潜商品榜</h2>
+        </div>
+      </div>
+      <Table rowKey="id" columns={columns} dataSource={data} pagination={false} size="middle" />
+    </section>
+  );
+}
+</file>
+
+<file path="src/features/dashboard/components/MetricCard.tsx">
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import type { MetricCardData } from "../types";
+
+interface MetricCardProps {
+  item: MetricCardData;
+}
+
+export function MetricCard({ item }: MetricCardProps) {
+  const positive = item.trend >= 0;
+  const Icon = positive ? ArrowUpRight : ArrowDownRight;
+
+  return (
+    <section className="metric-card">
+      <div className="metric-card__top">
+        <span>{item.label}</span>
+        <span className={positive ? "trend trend--up" : "trend trend--down"}>
+          <Icon size={15} /> {Math.abs(item.trend).toFixed(1)}%
+        </span>
+      </div>
+      <strong>{item.value}</strong>
+      <p>{item.hint}</p>
+    </section>
+  );
+}
+</file>
+
+<file path="src/features/dashboard/components/TrendChart.tsx">
+import ReactECharts from "echarts-for-react";
+import type { CategoryShare, TrendPoint } from "../types";
+
+interface TrendChartProps {
+  trend: TrendPoint[];
+  shares: CategoryShare[];
+}
+
+export function TrendChart({ trend, shares }: TrendChartProps) {
+  const option = {
+    backgroundColor: "transparent",
+    grid: { left: 38, right: 18, top: 28, bottom: 32 },
+    tooltip: { trigger: "axis" },
+    xAxis: {
+      type: "category",
+      data: trend.map((item) => item.date),
+      axisLine: { lineStyle: { color: "rgba(234,249,255,.22)" } },
+      axisLabel: { color: "rgba(234,249,255,.68)" },
+    },
+    yAxis: {
+      type: "value",
+      splitLine: { lineStyle: { color: "rgba(234,249,255,.09)" } },
+      axisLabel: { color: "rgba(234,249,255,.58)" },
+    },
+    series: [
+      {
+        name: "GMV",
+        type: "line",
+        smooth: true,
+        data: trend.map((item) => item.value),
+        symbolSize: 8,
+        lineStyle: { width: 3, color: "#36e5ff" },
+        itemStyle: { color: "#39f5b5" },
+        areaStyle: { color: "rgba(54,229,255,.16)" },
+      },
+    ],
+  };
+
+  return (
+    <section className="panel trend-panel">
+      <div className="panel-title">
+        <div>
+          <span>Revenue Momentum</span>
+          <h2>7 日销售趋势</h2>
+        </div>
+      </div>
+      <ReactECharts option={option} style={{ height: 260 }} />
+      <div className="share-list">
+        {shares.map((item) => (
+          <div key={item.category}>
+            <i style={{ backgroundColor: item.color }} />
+            <span>{item.category}</span>
+            <strong>{item.value}%</strong>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+</file>
+
+<file path="src/features/dashboard/hooks/useDashboardData.ts">
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useDebounce, useThrottle } from "ahooks";
+import { useAppStore } from "../../../store/appStore";
+import { fetchDashboard } from "../service";
+import { useDashboardStore } from "../store";
+import type { DashboardPayload } from "../types";
+
+interface DashboardViewModel {
+  data: DashboardPayload | undefined;
+  isLoading: boolean;
+  isError: boolean;
+  isEmpty: boolean;
+  updatedLabel: string;
+  refetch: () => void;
+}
+
+export function useDashboardData(): DashboardViewModel {
+  const filter = useDashboardStore((state) => state.filter);
+  const refreshMode = useAppStore((state) => state.refreshMode);
+  const debouncedFilter = useDebounce(filter, { wait: 350 });
+
+  const query = useQuery({
+    queryKey: ["dashboard", debouncedFilter],
+    queryFn: () => fetchDashboard(debouncedFilter),
+    refetchInterval: refreshMode === "live" ? 5000 : false,
+    placeholderData: (previousData) => previousData,
+  });
+
+  const throttledData = useThrottle(query.data, { wait: 800 });
+
+  const updatedLabel = useMemo(() => {
+    if (!throttledData?.updatedAt) {
+      return "µÈ´ýÍ¬²½";
+    }
+    return new Intl.DateTimeFormat("zh-CN", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    }).format(new Date(throttledData.updatedAt));
+  }, [throttledData?.updatedAt]);
+
+  return {
+    data: throttledData,
+    isLoading: query.isLoading,
+    isError: query.isError,
+    isEmpty: Boolean(throttledData && throttledData.hotProducts.length === 0),
+    updatedLabel,
+    refetch: () => void query.refetch(),
+  };
+}
+</file>
+
+<file path="src/features/dashboard/index.tsx">
+import { Button, Input, Select, Segmented } from "antd";
+import { RefreshCw, RotateCcw, Search, ShieldCheck } from "lucide-react";
+import { StateBlock } from "../../components/StateBlock";
+import { useAppStore } from "../../store/appStore";
+import { useUserStore } from "../../store/userStore";
+import { HotProducts } from "./components/HotProducts";
+import { GlobalMap } from "./components/GlobalMap";
+import { MetricCard } from "./components/MetricCard";
+import { TrendChart } from "./components/TrendChart";
+import { useDashboardData } from "./hooks/useDashboardData";
+import { useDashboardStore } from "./store";
+import type { ChannelCode, RegionCode } from "./types";
+
+const regionOptions: Array<{ label: string; value: RegionCode | "ALL" }> = [
+  { label: "全球", value: "ALL" },
+  { label: "北美", value: "NA" },
+  { label: "欧洲", value: "EU" },
+  { label: "东南亚", value: "SEA" },
+  { label: "拉美", value: "LATAM" },
+  { label: "中东", value: "ME" },
+];
+
+const channelOptions: Array<{ label: string; value: ChannelCode | "ALL" }> = [
+  { label: "全渠道", value: "ALL" },
+  { label: "Amazon", value: "amazon" },
+  { label: "Shopify", value: "shopify" },
+  { label: "TikTok", value: "tiktok" },
+  { label: "Temu", value: "temu" },
+];
+
+function Dashboard() {
+  const user = useUserStore();
+  const refreshMode = useAppStore((state) => state.refreshMode);
+  const setRefreshMode = useAppStore((state) => state.setRefreshMode);
+  const filter = useDashboardStore((state) => state.filter);
+  const setFilter = useDashboardStore((state) => state.setFilter);
+  const resetFilter = useDashboardStore((state) => state.resetFilter);
+  const { data, isLoading, isError, isEmpty, updatedLabel, refetch } = useDashboardData();
+
+  if (isLoading) {
+    return <StateBlock type="loading" />;
+  }
+
+  if (isError || !data) {
+    return <StateBlock type="error" onRetry={refetch} />;
+  }
+
+  return (
+    <main className="dashboard-shell">
+      <div className="aurora aurora--one" />
+      <div className="aurora aurora--two" />
+      <header className="dashboard-header">
+        <div>
+          <span className="eyebrow"><ShieldCheck size={16} /> AI Commerce Intelligence</span>
+          <h1>跨境电商数据爬取分析平台</h1>
+          <p>聚合多平台商品、销售、价格与区域热力，面向单人独立开发的企业级数据中台样板。</p>
+        </div>
+        <aside>
+          <span>{user.name}</span>
+          <strong>{user.region}</strong>
+          <small>最后同步 {updatedLabel}</small>
+        </aside>
+      </header>
+
+      <section className="toolbar panel">
+        <Input
+          prefix={<Search size={16} />}
+          placeholder="搜索商品/国家/关键词"
+          value={filter.keyword}
+          onChange={(event) => setFilter({ keyword: event.target.value })}
+          allowClear
+        />
+        <Select value={filter.region} options={regionOptions} onChange={(region) => setFilter({ region })} />
+        <Select value={filter.channel} options={channelOptions} onChange={(channel) => setFilter({ channel })} />
+        <Segmented
+          value={refreshMode}
+          onChange={(value) => setRefreshMode(value === "pause" ? "pause" : "live")}
+          options={[
+            { label: "实时", value: "live" },
+            { label: "暂停", value: "pause" },
+          ]}
+        />
+        <Button icon={<RefreshCw size={16} />} onClick={refetch}>刷新</Button>
+        <Button icon={<RotateCcw size={16} />} onClick={resetFilter}>重置</Button>
+      </section>
+
+      <section className="metrics-grid">
+        {data.metrics.map((item) => (
+          <MetricCard item={item} key={item.id} />
+        ))}
+      </section>
+
+      <section className="main-grid">
+        <GlobalMap points={data.geoProducts} />
+        <TrendChart trend={data.revenueTrend} shares={data.categoryShares} />
+      </section>
+
+      {isEmpty ? <StateBlock type="empty" title="没有找到匹配商品" /> : <HotProducts data={data.hotProducts} />}
+    </main>
+  );
+}
+
+export default Dashboard;
+</file>
+
+<file path="src/features/dashboard/service.ts">
+import type { DashboardFilter, DashboardPayload, HotProduct } from "./types";
+
+const hotProducts: HotProduct[] = [
+  { id: "p1", name: "智能宠物饮水机", country: "United States", channel: "amazon", score: 96, margin: "38%", growth: 24.8 },
+  { id: "p2", name: "便携式储能电源", country: "Germany", channel: "shopify", score: 92, margin: "31%", growth: 18.6 },
+  { id: "p3", name: "户外折叠营地灯", country: "Thailand", channel: "tiktok", score: 89, margin: "42%", growth: 31.5 },
+  { id: "p4", name: "快充桌面收纳站", country: "Brazil", channel: "temu", score: 86, margin: "27%", growth: 15.2 },
+  { id: "p5", name: "低温料理温控棒", country: "UAE", channel: "amazon", score: 82, margin: "35%", growth: 12.9 },
+];
+
+const payload: DashboardPayload = {
+  metrics: [
+    { id: "gmv", label: "跨境 GMV", value: "$ 8.42M", trend: 18.4, hint: "5s 轮询缓存" },
+    { id: "sku", label: "监控 SKU", value: "42,618", trend: 12.7, hint: "多平台采集" },
+    { id: "margin", label: "平均毛利", value: "34.8%", trend: 5.9, hint: "价格带测算" },
+    { id: "risk", label: "异常告警", value: "18", trend: -9.6, hint: "库存/评论/价格" },
+  ],
+  geoProducts: [
+    { id: "g1", name: "宠物智能用品", region: "NA", country: "US", x: 23, y: 39, heat: 92, growth: 24.8 },
+    { id: "g2", name: "家居小电", region: "EU", country: "DE", x: 51, y: 33, heat: 78, growth: 18.6 },
+    { id: "g3", name: "户外露营", region: "SEA", country: "TH", x: 69, y: 56, heat: 86, growth: 31.5 },
+    { id: "g4", name: "桌面数码", region: "LATAM", country: "BR", x: 35, y: 66, heat: 64, growth: 15.2 },
+    { id: "g5", name: "厨房个护", region: "ME", country: "AE", x: 60, y: 48, heat: 58, growth: 12.9 },
+  ],
+  revenueTrend: [
+    { date: "05-20", value: 612 },
+    { date: "05-21", value: 688 },
+    { date: "05-22", value: 642 },
+    { date: "05-23", value: 736 },
+    { date: "05-24", value: 798 },
+    { date: "05-25", value: 846 },
+    { date: "05-26", value: 902 },
+  ],
+  categoryShares: [
+    { category: "智能家居", value: 32, color: "#36e5ff" },
+    { category: "户外运动", value: 24, color: "#39f5b5" },
+    { category: "数码配件", value: 21, color: "#8fb7ff" },
+    { category: "厨房个护", value: 13, color: "#ffd166" },
+    { category: "宠物用品", value: 10, color: "#f78fb3" },
+  ],
+  hotProducts,
+  updatedAt: new Date().toISOString(),
+};
+
+const wait = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms));
+
+export async function fetchDashboard(filter: DashboardFilter): Promise<DashboardPayload> {
+  await wait(420);
+  const keyword = filter.keyword.trim().toLowerCase();
+  const filteredProducts = payload.hotProducts.filter((item) => {
+    const hitKeyword = keyword.length === 0 || item.name.toLowerCase().includes(keyword) || item.country.toLowerCase().includes(keyword);
+    const hitChannel = filter.channel === "ALL" || item.channel === filter.channel;
+    return hitKeyword && hitChannel;
+  });
+
+  return {
+    ...payload,
+    hotProducts: filteredProducts,
+    updatedAt: new Date().toISOString(),
+  };
+}
+</file>
+
+<file path="src/features/dashboard/store.ts">
+import { create } from "zustand";
+import type { DashboardFilter } from "./types";
+
+const initialFilter: DashboardFilter = {
+  keyword: "",
+  region: "ALL",
+  channel: "ALL",
+};
+
+interface DashboardState {
+  filter: DashboardFilter;
+  selectedProductId: string | null;
+  setFilter: (patch: Partial<DashboardFilter>) => void;
+  resetFilter: () => void;
+  setSelectedProductId: (id: string | null) => void;
+}
+
+export const useDashboardStore = create<DashboardState>((set) => ({
+  filter: initialFilter,
+  selectedProductId: null,
+  setFilter: (patch) => set((state) => ({ filter: { ...state.filter, ...patch } })),
+  resetFilter: () => set({ filter: initialFilter, selectedProductId: null }),
+  setSelectedProductId: (selectedProductId) => set({ selectedProductId }),
+}));
+</file>
+
+<file path="src/features/dashboard/types.ts">
+export type RegionCode = "NA" | "EU" | "SEA" | "LATAM" | "ME";
+export type ChannelCode = "amazon" | "shopify" | "tiktok" | "temu";
+
+export interface DashboardFilter {
+  keyword: string;
+  region: RegionCode | "ALL";
+  channel: ChannelCode | "ALL";
+}
+
+export interface MetricCardData {
+  id: string;
+  label: string;
+  value: string;
+  trend: number;
+  hint: string;
+}
+
+export interface GeoProductPoint {
+  id: string;
+  name: string;
+  region: RegionCode;
+  country: string;
+  x: number;
+  y: number;
+  heat: number;
+  growth: number;
+}
+
+export interface TrendPoint {
+  date: string;
+  value: number;
+}
+
+export interface CategoryShare {
+  category: string;
+  value: number;
+  color: string;
+}
+
+export interface HotProduct {
+  id: string;
+  name: string;
+  country: string;
+  channel: ChannelCode;
+  score: number;
+  margin: string;
+  growth: number;
+}
+
+export interface DashboardPayload {
+  metrics: MetricCardData[];
+  geoProducts: GeoProductPoint[];
+  revenueTrend: TrendPoint[];
+  categoryShares: CategoryShare[];
+  hotProducts: HotProduct[];
+  updatedAt: string;
+}
+</file>
+
+<file path="src/features/products/hooks/useProductInsights.ts">
+import { useQuery } from "@tanstack/react-query";
+import { fetchProductInsights } from "../service";
+
+export function useProductInsights() {
+  return useQuery({ queryKey: ["products"], queryFn: fetchProductInsights, enabled: false });
+}
+</file>
+
+<file path="src/features/products/index.tsx">
+export function ProductsFeaturePlaceholder() {
+  return null;
+}
+</file>
+
+<file path="src/features/products/service.ts">
+import type { ProductInsight } from "./types";
+
+export async function fetchProductInsights(): Promise<ProductInsight[]> {
+  return [];
+}
+</file>
+
+<file path="src/features/products/store.ts">
+import { create } from "zustand";
+
+interface ProductsState {
+  keyword: string;
+  setKeyword: (keyword: string) => void;
+}
+
+export const useProductsStore = create<ProductsState>((set) => ({
+  keyword: "",
+  setKeyword: (keyword) => set({ keyword }),
+}));
+</file>
+
+<file path="src/features/products/types.ts">
+export interface ProductInsight {
+  sku: string;
+  title: string;
+  price: number;
+  competitorCount: number;
+}
+</file>
+
+<file path="src/features/sales/index.tsx">
+export function SalesFeaturePlaceholder() {
+  return null;
+}
+</file>
+
+<file path="src/features/sales/service.ts">
+import type { SalesSnapshot } from "./types";
+
+export async function fetchSalesSnapshots(): Promise<SalesSnapshot[]> {
+  return [];
+}
+</file>
+
+<file path="src/features/sales/store.ts">
+import { create } from "zustand";
+
+interface SalesState {
+  currency: "USD" | "CNY";
+  setCurrency: (currency: "USD" | "CNY") => void;
+}
+
+export const useSalesStore = create<SalesState>((set) => ({
+  currency: "USD",
+  setCurrency: (currency) => set({ currency }),
+}));
+</file>
+
+<file path="src/features/sales/types.ts">
+export interface SalesSnapshot {
+  date: string;
+  revenue: number;
+  orders: number;
+}
+</file>
+
+<file path="src/features/userPortrait/index.tsx">
+export function UserPortraitFeaturePlaceholder() {
+  return null;
+}
+</file>
+
+<file path="src/features/userPortrait/service.ts">
+import type { AudienceSegment } from "./types";
+
+export async function fetchAudienceSegments(): Promise<AudienceSegment[]> {
+  return [];
+}
+</file>
+
+<file path="src/features/userPortrait/store.ts">
+import { create } from "zustand";
+
+interface UserPortraitState {
+  activeSegmentId: string | null;
+  setActiveSegmentId: (id: string | null) => void;
+}
+
+export const useUserPortraitStore = create<UserPortraitState>((set) => ({
+  activeSegmentId: null,
+  setActiveSegmentId: (activeSegmentId) => set({ activeSegmentId }),
+}));
+</file>
+
+<file path="src/features/userPortrait/types.ts">
+export interface AudienceSegment {
+  id: string;
+  name: string;
+  conversionRate: number;
+}
+</file>
+
+<file path="src/main.tsx">
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { ConfigProvider, theme } from "antd";
+import { QueryClientProvider } from "@tanstack/react-query";
+import zhCN from "antd/locale/zh_CN";
+import App from "./App";
+import { queryClient } from "./service/query";
+import "antd/dist/reset.css";
+import "./styles/index.css";
+
+ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
+  <React.StrictMode>
+    <QueryClientProvider client={queryClient}>
+      <ConfigProvider
+        locale={zhCN}
+        theme={{
+          algorithm: theme.darkAlgorithm,
+          token: {
+            colorPrimary: "#36e5ff",
+            colorInfo: "#39f5b5",
+            colorBgBase: "#06162f",
+            borderRadius: 8,
+            fontFamily:
+              "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+          },
+        }}
+      >
+        <App />
+      </ConfigProvider>
+    </QueryClientProvider>
+  </React.StrictMode>,
+);
+</file>
+
+<file path="src/service/query.ts">
+import { QueryClient } from "@tanstack/react-query";
+
+export const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 60 * 1000,
+      gcTime: 5 * 60 * 1000,
+      retry: 2,
+      refetchOnWindowFocus: true,
+      refetchIntervalInBackground: false,
+    },
+  },
+});
+</file>
+
+<file path="src/service/request.ts">
+import axios, { AxiosError, type AxiosInstance, type InternalAxiosRequestConfig } from "axios";
+
+export interface ApiResponse<T> {
+  code: number;
+  message: string;
+  data: T;
+}
+
+const request: AxiosInstance = axios.create({
+  baseURL: "/api",
+  timeout: 10_000,
+});
+
+request.interceptors.request.use((config: InternalAxiosRequestConfig) => {
+  const token = window.localStorage.getItem("commerce_token");
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  config.headers["X-Client"] = "global-commerce-insight";
+  return config;
+});
+
+request.interceptors.response.use(
+  (response) => response,
+  (error: AxiosError<ApiResponse<unknown>>) => {
+    const status = error.response?.status;
+    if (status === 401) {
+      window.localStorage.removeItem("commerce_token");
+    }
+    return Promise.reject(error);
+  },
+);
+
+export default request;
+</file>
+
+<file path="src/store/appStore.ts">
+import { create } from "zustand";
+
+export type RefreshMode = "live" | "pause";
+
+interface AppState {
+  refreshMode: RefreshMode;
+  setRefreshMode: (mode: RefreshMode) => void;
+}
+
+export const useAppStore = create<AppState>((set) => ({
+  refreshMode: "live",
+  setRefreshMode: (refreshMode) => set({ refreshMode }),
+}));
+</file>
+
+<file path="src/store/userStore.ts">
+import { create } from "zustand";
+
+interface UserState {
+  name: string;
+  role: "owner" | "analyst";
+  region: string;
+}
+
+export const useUserStore = create<UserState>(() => ({
+  name: "独立开发者",
+  role: "owner",
+  region: "CN / Global",
+}));
+</file>
+
+<file path="src/styles/index.css">
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #eaf9ff;
+  background: #06162f;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(54, 229, 255, 0.18), transparent 30%),
+    radial-gradient(circle at 82% 8%, rgba(57, 245, 181, 0.13), transparent 27%),
+    linear-gradient(135deg, #071c3b 0%, #08224a 45%, #0d2c55 100%);
+  color: #eaf9ff;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.dashboard-shell {
+  position: relative;
+  width: min(1440px, calc(100% - 48px));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 30px 0 44px;
+  overflow: hidden;
+}
+
+.aurora {
+  position: fixed;
+  z-index: 0;
+  width: 34vw;
+  height: 34vw;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+.aurora--one {
+  left: -12vw;
+  top: 18vh;
+  background: rgba(54, 229, 255, 0.15);
+}
+
+.aurora--two {
+  right: -10vw;
+  bottom: -8vw;
+  background: rgba(57, 245, 181, 0.14);
+}
+
+.dashboard-header,
+.toolbar,
+.metrics-grid,
+.main-grid,
+.table-panel,
+.state-block {
+  position: relative;
+  z-index: 1;
+}
+
+.dashboard-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 24px;
+  align-items: end;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: #39f5b5;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.dashboard-header h1 {
+  margin: 10px 0 10px;
+  color: #ffffff;
+  font-size: clamp(32px, 5vw, 62px);
+  line-height: 1.04;
+  letter-spacing: 0;
+}
+
+.dashboard-header p {
+  max-width: 760px;
+  margin: 0;
+  color: rgba(234, 249, 255, 0.72);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.dashboard-header aside,
+.panel,
+.metric-card {
+  border: 1px solid rgba(139, 210, 255, 0.18);
+  background: linear-gradient(180deg, rgba(9, 39, 79, 0.78), rgba(7, 30, 63, 0.58));
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(20px);
+}
+
+.dashboard-header aside {
+  padding: 18px;
+  border-radius: 8px;
+}
+
+.dashboard-header aside span,
+.dashboard-header aside small {
+  display: block;
+  color: rgba(234, 249, 255, 0.62);
+}
+
+.dashboard-header aside strong {
+  display: block;
+  margin: 6px 0;
+  color: #ffffff;
+  font-size: 22px;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 150px 150px 140px auto auto;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 14px;
+  border-radius: 8px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.metric-card {
+  min-height: 142px;
+  padding: 18px;
+  border-radius: 8px;
+}
+
+.metric-card__top,
+.panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.metric-card__top span:first-child,
+.panel-title span {
+  color: rgba(234, 249, 255, 0.62);
+  font-size: 13px;
+}
+
+.metric-card strong {
+  display: block;
+  margin: 18px 0 8px;
+  color: #ffffff;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.metric-card p {
+  margin: 0;
+  color: rgba(234, 249, 255, 0.58);
+}
+
+.trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+}
+
+.trend--up,
+.growth {
+  color: #39f5b5;
+}
+
+.trend--down {
+  color: #ffd166;
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(360px, 0.9fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.panel {
+  padding: 18px;
+  border-radius: 8px;
+}
+
+.panel-title {
+  margin-bottom: 12px;
+}
+
+.panel-title h2 {
+  margin: 3px 0 0;
+  color: #ffffff;
+  font-size: 20px;
+  letter-spacing: 0;
+}
+
+.panel-title strong {
+  color: #39f5b5;
+  font-size: 13px;
+}
+
+.global-map {
+  position: relative;
+  height: 470px;
+  overflow: hidden;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at center, rgba(54, 229, 255, 0.13), transparent 42%),
+    linear-gradient(180deg, rgba(8, 37, 79, 0.72), rgba(5, 21, 46, 0.42));
+}
+
+.map-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(234, 249, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(234, 249, 255, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at center, black, transparent 72%);
+}
+
+.continent {
+  position: absolute;
+  border: 1px solid rgba(54, 229, 255, 0.42);
+  background: rgba(54, 229, 255, 0.08);
+  box-shadow: inset 0 0 32px rgba(54, 229, 255, 0.12);
+  transform: rotate(-8deg);
+}
+
+.continent--america {
+  left: 11%;
+  top: 22%;
+  width: 24%;
+  height: 34%;
+  border-radius: 58% 35% 48% 52%;
+}
+
+.continent--europe {
+  left: 45%;
+  top: 24%;
+  width: 13%;
+  height: 17%;
+  border-radius: 55% 42% 62% 38%;
+}
+
+.continent--asia {
+  left: 57%;
+  top: 25%;
+  width: 27%;
+  height: 29%;
+  border-radius: 46% 60% 44% 52%;
+}
+
+.continent--africa {
+  left: 49%;
+  top: 43%;
+  width: 15%;
+  height: 26%;
+  border-radius: 45% 50% 54% 44%;
+}
+
+.continent--oceania {
+  left: 76%;
+  top: 65%;
+  width: 12%;
+  height: 10%;
+  border-radius: 55%;
+}
+
+.map-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: rgba(57, 245, 181, 0.45);
+  stroke-dasharray: 4 6;
+  stroke-width: 0.45;
+}
+
+.map-point {
+  position: absolute;
+  width: 76px;
+  height: 42px;
+  margin: -21px 0 0 -38px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.map-point span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: #39f5b5;
+  box-shadow: 0 0 0 calc(var(--heat) * 0.18px) rgba(57, 245, 181, 0.08), 0 0 22px rgba(57, 245, 181, 0.9);
+}
+
+.map-point em {
+  position: absolute;
+  left: 50%;
+  top: 30px;
+  transform: translateX(-50%);
+  color: rgba(234, 249, 255, 0.82);
+  font-style: normal;
+  font-size: 12px;
+}
+
+.share-list {
+  display: grid;
+  gap: 10px;
+}
+
+.share-list div {
+  display: grid;
+  grid-template-columns: 12px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  color: rgba(234, 249, 255, 0.76);
+}
+
+.share-list i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.table-panel :where(.ant-table) {
+  background: transparent;
+}
+
+.state-block {
+  display: grid;
+  min-height: 260px;
+  place-items: center;
+}
+
+@media (max-width: 1100px) {
+  .dashboard-header,
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar,
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .dashboard-shell {
+    width: min(100% - 24px, 1440px);
+    padding-top: 18px;
+  }
+
+  .toolbar,
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-header h1 {
+    font-size: 34px;
+  }
+
+  .global-map {
+    height: 360px;
+  }
+}
+</file>
+
+<file path="src/types/common.ts">
+export interface PaginationParams {
+  current: number;
+  pageSize: number;
+}
+
+export interface SelectOption<T extends string = string> {
+  label: string;
+  value: T;
+}
+</file>
+
+<file path="tailwind.config.js">
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ["./index.html", "./src/**/*.{ts,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        ink: "#06162f",
+        cyanTech: "#36e5ff",
+        mintTech: "#39f5b5",
+        ice: "#eaf9ff",
+      },
+      boxShadow: {
+        panel: "0 20px 60px rgba(0, 0, 0, 0.28)",
+      },
+    },
+  },
+  plugins: [],
+};
+</file>
+
+<file path="tsconfig.json">
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["DOM", "DOM.Iterable", "ES2020"],
+    "allowJs": false,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "strictNullChecks": true,
+    "noImplicitAny": true,
+    "forceConsistentCasingInFileNames": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx"
+  },
+  "include": ["src"]
+}
+</file>
+
+<file path="tsconfig.node.json">
+{
+  "compilerOptions": {
+    "composite": true,
+    "skipLibCheck": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "noEmit": true
+  },
+  "include": ["vite.config.ts"]
+}
+</file>
+
+<file path="vite.config.ts">
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    port: 5173,
+  },
+});
+</file>
+
+</files>
